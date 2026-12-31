@@ -1,0 +1,63 @@
+/*
+Theme Name: BookVerse
+Description: Lightweight custom theme for the BookVerse online bookstore.
+Version: 1.1.0
+Requires PHP: 8.0
+*/
+:root{--ink:#17231e;--green:#12372a;--leaf:#1f6b4f;--gold:#f0a81c;--mist:#eef4f0;--line:#d9e2dc;--muted:#5b6a62;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff}
+a{color:var(--leaf)}img{max-width:100%;height:auto}h1,h2,h3{font-family:var(--serif);line-height:1.2;color:var(--green)}h1{font-size:36px}h2{font-size:27px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}.site-main{padding-top:32px;padding-bottom:64px;min-height:55vh}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:10px;top:10px;background:#fff;padding:8px;z-index:99}
+/* Header */
+.site-head{background:var(--green);color:#fff;position:sticky;top:0;z-index:20}.admin-bar .site-head{top:32px}
+.site-head .wrap{display:flex;align-items:center;gap:26px;min-height:72px}
+.logo{font:700 26px var(--serif);color:#fff;text-decoration:none}.logo b{color:var(--gold)}
+.site-nav{display:flex;gap:20px}.site-nav a,.head-links a{color:#fff;text-decoration:none;white-space:nowrap}.site-nav a:hover,.head-links a:hover{color:var(--gold)}
+.head-links{display:flex;gap:18px}.count{background:var(--gold);color:var(--green);border-radius:10px;padding:1px 8px;font-weight:700;font-size:13px}
+.bv-search{position:relative;flex:1}.bv-search input{width:100%;padding:11px 14px;border:0;border-radius:6px;font:inherit}
+.bv-suggest{position:absolute;top:100%;left:0;right:0;background:#fff;color:var(--ink);border-radius:0 0 8px 8px;box-shadow:0 12px 30px #0003;padding:6px}.bv-suggest p{margin:8px}
+.bv-row{display:flex;gap:12px;align-items:center;padding:7px;text-decoration:none;color:var(--ink);border-radius:6px}.bv-row:hover{background:var(--mist)}.bv-row img{width:36px;height:54px;object-fit:cover;border-radius:2px}.bv-row strong,.bv-row small{display:block;line-height:1.35}.bv-row small{color:var(--muted)}
+.bv-menu{display:none;background:none;border:1px solid #fff8;border-radius:6px;color:#fff;padding:8px 12px;font:inherit}
+/* Home */
+.hero{background:var(--mist)}.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:56px}
+.hero h1{font-size:54px;margin:0 0 16px}.hero p{font-size:19px;max-width:32em;color:var(--muted);margin:0 0 26px}
+.hero-books{display:flex;justify-content:center}.hero-books img{width:168px;box-shadow:0 14px 30px #12372a40;border-radius:3px}.hero-books a:nth-child(1){transform:rotate(-7deg) translate(18px,12px)}.hero-books a:nth-child(2){z-index:1}.hero-books a:nth-child(3){transform:rotate(7deg) translate(-18px,12px)}
+.subjects{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0;list-style:none}.subjects a{display:flex;justify-content:space-between;border:1px solid var(--line);border-radius:8px;padding:18px 20px;text-decoration:none;font:600 18px var(--serif);color:var(--green)}.subjects a:hover{background:var(--mist);border-color:var(--leaf)}.subjects span{font:14px system-ui;color:var(--muted)}
+/* Buttons and products */
+.woocommerce a.button,.woocommerce button.button,.woocommerce input.button,.woocommerce #respond input#submit,.woocommerce a.button.alt,.woocommerce button.button.alt,.woocommerce:where(body:not(.woocommerce-uses-block-theme)) .button,.button{background:var(--green);color:#fff;border:0;border-radius:6px;padding:12px 18px;font:600 15px system-ui,sans-serif;text-decoration:none;cursor:pointer;display:inline-block}
+.woocommerce a.button:hover,.woocommerce button.button:hover,.woocommerce a.button.alt:hover,.woocommerce button.button.alt:hover,.button:hover{background:var(--leaf);color:#fff}
+.woocommerce ul.products{display:grid;grid-template-columns:repeat(4,1fr);gap:30px 24px;margin:20px 0 40px;padding:0;list-style:none}.woocommerce ul.products::before,.woocommerce ul.products::after{display:none}
+.woocommerce ul.products li.product,.woocommerce-page ul.products li.product{width:auto!important;float:none!important;margin:0!important;display:flex;flex-direction:column;position:relative}
+.woocommerce ul.products li.product a.woocommerce-LoopProduct-link{text-decoration:none;color:inherit;flex:1}
+.woocommerce ul.products li.product a img{width:100%;border-radius:4px;box-shadow:0 5px 16px #12372a2b;margin:0 0 12px;aspect-ratio:2/3;object-fit:cover}
+.woocommerce ul.products li.product .woocommerce-loop-product__title{font:600 18px/1.3 var(--serif);padding:0;margin:0;color:var(--green)}
+.bv-author{color:var(--muted);margin:2px 0 6px;font-size:14px}.single-product .summary .bv-author{font-size:17px}.woocommerce ul.products li.product .price,.woocommerce div.product p.price,.woocommerce div.product span.price{color:var(--ink);font-weight:700}.woocommerce ul.products li.product .price{font-size:16px;margin:0}
+.woocommerce ul.products li.product .button{margin-top:12px;text-align:center}.bv-reason{font-size:13px;color:var(--leaf);margin:4px 0 0}
+.bv-recs{clear:both;padding-top:20px}
+.woocommerce div.product{display:block}.woocommerce div.product div.images{width:34%}.woocommerce div.product div.summary{width:60%}.woocommerce div.product div.images img{border-radius:4px;box-shadow:0 10px 26px #12372a33}
+.woocommerce div.product .product_title{font-size:40px;margin:0}.woocommerce div.product .woocommerce-tabs ul.tabs li.active{border-bottom-color:#fff}
+.woocommerce div.product form.cart select,.woocommerce .quantity .qty{padding:10px;font:inherit;border:1px solid var(--line);border-radius:6px}
+.bv-filters{display:flex;flex-wrap:wrap;gap:14px;align-items:end;background:var(--mist);border-radius:8px;padding:16px 18px;margin:0 0 22px}.bv-filters label{font-size:13px;color:var(--muted);display:grid;gap:4px}.bv-filters select,.bv-filters input{padding:10px;border:1px solid var(--line);border-radius:6px;font:15px system-ui;background:#fff;max-width:210px}.bv-filters input{width:110px}.bv-reset{padding:10px 4px}
+/* Forms, cart, account */
+.woocommerce form .form-row input.input-text,.woocommerce form .form-row textarea,.woocommerce form .form-row select{padding:11px;border:1px solid var(--line);border-radius:6px;font:inherit}
+.woocommerce table.shop_table{border-color:var(--line)}.woocommerce table.shop_table img{width:52px!important}
+.woocommerce-MyAccount-navigation ul{list-style:none;padding:0;margin:0}.woocommerce-MyAccount-navigation a{display:block;padding:10px 14px;text-decoration:none;border-radius:6px}.woocommerce-MyAccount-navigation .is-active a{background:var(--mist);font-weight:600}
+#add_payment_method #payment,.woocommerce-cart #payment,.woocommerce-checkout #payment{background:var(--mist)}.woocommerce-checkout #payment div.payment_box{background:#fff}.woocommerce-checkout #payment div.payment_box::before{display:none}
+.woocommerce-message,.woocommerce-info{border-top-color:var(--leaf)!important}
+/* Footer and chat */
+.site-foot{background:var(--green);color:#dbe8e1;padding:32px 0;font-size:15px}.site-foot .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}.site-foot a{color:#fff}.site-foot p{margin:4px 0;max-width:52em}
+.bv-chat-open{position:fixed;right:22px;bottom:22px;background:var(--gold);color:var(--green);border:0;border-radius:24px;padding:13px 22px;font:700 16px system-ui;box-shadow:0 6px 18px #0004;cursor:pointer;z-index:30}
+.bv-chat{position:fixed;right:22px;bottom:22px;width:360px;max-width:calc(100vw - 24px);height:500px;max-height:80vh;background:#fff;border-radius:12px;box-shadow:0 16px 50px #0005;display:flex;flex-direction:column;overflow:hidden;z-index:31}.bv-chat[hidden]{display:none}
+.bv-chat header{background:var(--green);color:#fff;padding:12px 16px;font-weight:600;display:flex;justify-content:space-between;align-items:center}.bv-chat header button{background:none;border:0;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.bv-chat-log{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}.bv-msg{padding:10px 13px;border-radius:10px;max-width:88%;white-space:pre-line;font-size:15px;line-height:1.45}.bv-msg.bot{background:var(--mist);align-self:flex-start}.bv-msg.me{background:var(--green);color:#fff;align-self:flex-end}
+.bv-chat form{display:flex;border-top:1px solid var(--line)}.bv-chat input{flex:1;min-width:0;border:0;padding:14px;font:inherit}.bv-chat form button{border:0;background:#fff;color:var(--leaf);font:600 15px system-ui;padding:0 16px;cursor:pointer}
+@media(max-width:960px){.site-head .wrap{flex-wrap:wrap;gap:10px 14px;padding-top:12px;padding-bottom:12px}.bv-search{order:5;flex-basis:100%}.bv-menu{display:block;margin-left:auto}.site-nav{display:none;order:6;flex-basis:100%;flex-direction:column;gap:12px;padding:8px 0}.menu-open .site-nav{display:flex}.hero .wrap{grid-template-columns:1fr;padding-top:34px}.hero h1{font-size:38px}.hero-books img{width:112px}.woocommerce ul.products,.woocommerce-page ul.products{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.admin-bar .site-head{top:0}h1{font-size:29px}.woocommerce ul.products,.woocommerce-page ul.products{grid-template-columns:repeat(2,1fr);gap:22px 16px}.subjects{grid-template-columns:1fr}.woocommerce div.product div.images,.woocommerce div.product div.summary{width:100%!important}.woocommerce div.product div.images{max-width:230px;margin:0 auto 20px!important;float:none!important}.woocommerce div.product .product_title{font-size:30px}.bv-filters label{flex:1 1 40%}.bv-filters select,.bv-filters input{max-width:none;width:100%}.head-links{gap:12px}}
+.woocommerce .woocommerce-ordering select{padding:9px;border:1px solid var(--line);border-radius:6px;font:15px system-ui;background:#fff}
+.woocommerce ul.products li.product .stock-out{color:#a4262c}
+.woocommerce-checkout .bv-chat-open{display:none}/* keep "Place order" clear */
+.payment_method_bv_sandbox .payment_box label{margin-right:18px}
+.bv-install{background:none;border:1px solid var(--gold);color:var(--gold);border-radius:6px;font:600 14px system-ui;padding:3px 10px;cursor:pointer}.bv-install[hidden],.bv-offline[hidden]{display:none}
+.bv-offline{position:fixed;left:0;right:0;bottom:0;background:#17231e;color:#fff;text-align:center;padding:9px;font-size:15px;z-index:40}
