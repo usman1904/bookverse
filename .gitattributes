@@ -1,1 +1,2 @@
-vercel-demo/** linguist-generated
+vercel-demo/** linguist-generated=true linguist-vendored=true
+*.php linguist-detectable=true
