@@ -1,0 +1,10 @@
+const p=require('puppeteer-core'),fs=require('fs'),crypto=require('crypto');const S=process.env.SCR,U=process.env.BASE||'http://localhost/bookverse/';
+const cred=Object.fromEntries(fs.readFileSync(S+'/creds.txt','utf8').split('\n').map(l=>l.match(/^(\w+) \(.*\): (.+)$/)).filter(Boolean).map(m=>[m[1],m[2]]));cred.bookverse_admin=fs.readFileSync(S+'/creds.txt','utf8').match(/admin pass: (.+)/)[1];
+exports.S=S;exports.U=U;exports.cred=cred;exports.sleep=t=>new Promise(r=>setTimeout(r,t));
+exports.launch=()=>p.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true,args:['--hide-scrollbars']});
+exports.page=async(b,w=1280,h=900)=>{const c=await b.createBrowserContext();const g=await c.newPage();await g.setViewport({width:w,height:h,deviceScaleFactor:w<500?2:1.5});g.ctx=c;return g};
+exports.go=(g,u)=>g.goto(u.startsWith('http')?u:U+u,{waitUntil:'networkidle2',timeout:40000});
+exports.submit=async(g,sel)=>{await Promise.all([g.waitForNavigation({waitUntil:'networkidle2',timeout:40000}),g.click(sel)])};
+exports.login=async(g,u,pw=cred[u])=>{await exports.go(g,'wp-login.php');await g.evaluate((u,pw)=>{user_login.value=u;user_pass.value=pw},u,pw);await exports.submit(g,'#wp-submit')};
+exports.shot=(g,n,o={})=>g.screenshot({path:`${S}/shots/${n}.png`,...o});
+exports.totp=(secret,t=Date.now())=>{const A='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';let bits='';for(const c of secret.replace(/[\s=]/g,''))bits+=A.indexOf(c).toString(2).padStart(5,'0');const k=Buffer.from(bits.match(/.{8}/g).map(x=>parseInt(x,2)));const m=Buffer.alloc(8);m.writeBigUInt64BE(BigInt(Math.floor(t/30000)));const h=crypto.createHmac('sha1',k).update(m).digest(),o=h[19]&15;return String((h.readUInt32BE(o)&0x7fffffff)%1e6).padStart(6,'0')};
